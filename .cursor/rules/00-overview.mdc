@@ -18,7 +18,7 @@ Use this when asked about "how it works", "where to change X", or "what runs in 
 - **ABAP Integration**: Standard + Cloud variants (on-premise + BTP) with intelligent filtering
 
 ## Production Setup
-- **Remote Server**: Hosted MCP server at https://mcp-sap-docs.marianzeis.de/mcp
+- **MCP connection**: Use a company-managed instance. See `REMOTE_SETUP.md` for setup and network controls.
 - **PM2**: 3 processes (proxy, http, streamable) via `ecosystem.config.cjs`
 - **Deployment**: GitHub Actions → SSH → enhanced `setup.sh` → PM2 restart
 - **Health**: Multiple endpoints (/status, /health, /healthz, /readyz)

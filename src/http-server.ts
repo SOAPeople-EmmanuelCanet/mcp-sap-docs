@@ -271,8 +271,7 @@ const server = createServer(async (req, res) => {
       },
       documentation: "https://github.com/marianfoo/mcp-sap-docs#connect-from-your-mcp-client",
       alternatives: {
-        "Local MCP Streamable HTTP": "http://127.0.0.1:3122/mcp",
-        "Public MCP Streamable HTTP": "https://mcp-sap-docs.marianzeis.de/mcp"
+        "Local MCP Streamable HTTP": "http://127.0.0.1:3122/mcp"
       }
     };
     

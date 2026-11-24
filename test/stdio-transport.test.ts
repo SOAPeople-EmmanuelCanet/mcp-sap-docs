@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline";
+import { pathToFileURL } from "node:url";
 
 const project = process.cwd();
 let child: ChildProcessWithoutNullStreams | undefined;
@@ -39,12 +40,13 @@ describe("stdio transport", () => {
       };
     `);
 
-    child = spawn(process.execPath, ["--import", preload, "dist/src/server.js"], {
+    child = spawn(process.execPath, ["--import", pathToFileURL(preload).href, "dist/src/server.js"], {
       cwd: project,
       env: {
         ...process.env,
         MCP_VARIANT: variant,
         MCP_PRELOAD_EMBEDDINGS: "false",
+        LOG_LEVEL: "INFO",
         SOFTWARE_HEROES_AFM_CACHE_PATH: path.join(fixture, "matrix.json"),
       },
       stdio: ["pipe", "pipe", "pipe"],
@@ -86,11 +88,26 @@ describe("stdio transport", () => {
     expect(result.isError).not.toBe(true);
     expect(JSON.parse(result.content[0].text).matches.length).toBeGreaterThan(0);
 
+    const expectedResponseIds = [1, 2, 3];
+    const lintMarker = "synthetic_abap_log_marker";
+    if (variant === "abap") {
+      const lint = await request(4, "tools/call", {
+        name: "abap_lint",
+        arguments: { code: `DATA ${lintMarker} TYPE string.` },
+      });
+      expect(lint.structuredContent.success).toBe(true);
+      expectedResponseIds.push(4);
+    }
+
     child.kill("SIGINT");
     await closed;
     expect(stdout.endsWith("\n")).toBe(true);
     const messages = stdout.replace(/\r?\n$/, "").split(/\r?\n/).map(line => JSON.parse(line));
-    expect(messages.map(message => message.id)).toEqual([1, 2, 3]);
+    expect(messages.map(message => message.id)).toEqual(expectedResponseIds);
+    if (variant === "abap") {
+      expect(stderr).toContain("abap lint request");
+      expect(stderr).not.toContain(lintMarker);
+    }
     expect(stderr).toContain("[FeatureMatrix] Prefetching matrix at startup");
     expect(stderr).toContain("[SoftwareHeroes] Cached response");
     expect(stderr).toContain("[ABAP_FEATURE_MATRIX]");

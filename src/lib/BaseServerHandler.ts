@@ -1475,9 +1475,7 @@ RETURNS (JSON):
           );
         }
         
-        // Enhanced logging with timing (show first 50 chars of code)
-        const codePreview = code.substring(0, 50).replace(/\n/g, ' ') + (code.length > 50 ? '...' : '');
-        const timing = logger.logToolStart(name, codePreview, clientMetadata);
+        const timing = logger.logToolStart(name, 'abap lint request', clientMetadata);
         
         try {
           const result: LintResult = await lintAbapCode(code, filename || 'code.abap', version || 'Cloud');
@@ -1499,7 +1497,7 @@ RETURNS (JSON):
             structuredContent: result
           };
         } catch (error) {
-          logger.logToolError(name, timing.requestId, timing.startTime, error);
+          logger.logToolError(name, timing.requestId, timing.startTime, new Error('Error running abaplint'));
           return createErrorResponse(
             `Error running abaplint: ${error}`,
             timing.requestId

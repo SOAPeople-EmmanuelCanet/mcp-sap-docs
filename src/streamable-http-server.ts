@@ -166,8 +166,7 @@ async function main() {
       },
       documentation: "https://github.com/marianfoo/mcp-sap-docs#connect-from-your-mcp-client",
       alternatives: {
-        "Local MCP Streamable HTTP": "http://127.0.0.1:" + variant.server.streamablePort + "/mcp",
-        "Public MCP Streamable HTTP": "https://mcp-sap-docs.marianzeis.de/mcp"
+        "Local MCP Streamable HTTP": "http://127.0.0.1:" + variant.server.streamablePort + "/mcp"
       }
     };
     

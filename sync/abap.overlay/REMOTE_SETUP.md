@@ -1,28 +1,15 @@
-# ABAP MCP Remote Setup
+# ABAP MCP Self-Hosted Setup
 
 This guide is for `abap-mcp-server` (ABAP-focused downstream repository).
 
-## Remote Endpoint
+Use a company-managed instance for internal searches and proprietary ABAP
+code. Block `mcp-abap.marianzeis.de` and `mcp-sap-docs.marianzeis.de` over
+HTTP and HTTPS where managed MCP clients make their connections.
 
-Use:
-
-```text
-https://mcp-abap.marianzeis.de/mcp
-```
+The server runs `abap_lint` locally. Set `includeOnline=false` to search the
+local index. Deny server runtime egress when all tools must stay offline.
 
 ## Cursor Configuration
-
-```json
-{
-  "mcpServers": {
-    "abap-mcp-remote": {
-      "url": "https://mcp-abap.marianzeis.de/mcp"
-    }
-  }
-}
-```
-
-Local alternative:
 
 ```json
 {

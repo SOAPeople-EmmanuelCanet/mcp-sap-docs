@@ -2,13 +2,9 @@
 
 > Community project. This server is not an official SAP product.
 
-## Public Hosted Endpoint
-
-> **Ready to use — no setup required**
->
-> **`https://mcp-abap.marianzeis.de/mcp`**
-
 `abap-mcp-server` is the ABAP-focused downstream variant generated from upstream `mcp-sap-docs`.
+Use a company-managed instance for internal searches and proprietary ABAP
+code. See the [self-hosted setup guide](REMOTE_SETUP.md).
 
 ## What This Variant Provides
 
@@ -53,7 +49,7 @@ Health:
   "servers": {
     "abap-mcp": {
       "type": "http",
-      "url": "https://mcp-abap.marianzeis.de/mcp"
+      "url": "http://127.0.0.1:3124/mcp"
     }
   }
 }
